@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FaArrowLeft, FaTrash, FaMinus, FaPlus, FaHeart, FaShare, FaTruck, FaShieldAlt, FaCreditCard, FaClock } from 'react-icons/fa';
 import { useCart } from '../Context/CartContext';
 import { useToast } from '../components/Toast';
@@ -9,6 +9,7 @@ export default function CartScreen() {
   const { cart, removeFromCart, increaseQuantity, decreaseQuantity, updateQuantity } = useCart();
   const { showSuccess, showError } = useToast();
   const [isUpdating, setIsUpdating] = useState(false);
+  const navigate = useNavigate();
 
   // Mock data for recommendations
   const recommendedProducts = [
@@ -305,10 +306,18 @@ export default function CartScreen() {
                 </div>
               </div>
 
-              {/* Checkout Button */}
-              <button className="w-full bg-primary-600 text-white py-4 px-6 rounded-xl font-semibold text-lg hover:bg-primary-700 transition-all duration-200 hover-lift mb-4">
-                Proceed to Checkout
-              </button>
+              {/* Proceed to Checkout Button */}
+              <div className="mt-8">
+                <button
+                  onClick={() => navigate('/checkout')}
+                  className="w-full bg-green-600 text-white py-4 px-6 rounded-xl font-bold text-lg hover:bg-green-700 transition-all duration-300 hover-lift shadow-lg hover:shadow-xl"
+                >
+                  Proceed to Checkout
+                </button>
+                <p className="text-center text-sm text-gray-500 mt-3">
+                  Secure checkout with multiple payment options
+                </p>
+              </div>
 
               {/* Security & Payment Info */}
               <div className="space-y-3 text-sm text-gray-600">

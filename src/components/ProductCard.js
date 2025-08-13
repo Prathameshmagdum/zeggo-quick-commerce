@@ -50,8 +50,9 @@ const ProductCard = ({ product }) => {
   }, []);
 
   const openProductDetail = useCallback(() => {
+    console.log('Opening modal for:', product.name);
     setIsDetailModalOpen(true);
-  }, []);
+  }, [product.name]);
 
   const closeProductDetail = useCallback(() => {
     setIsDetailModalOpen(false);
@@ -110,10 +111,25 @@ const ProductCard = ({ product }) => {
             <FaHeart className={`text-sm ${isWishlisted ? 'fill-current' : ''}`} />
           </button>
 
+          {/* Product Badge */}
+          {product.badge && (
+            <div 
+              className="absolute top-3 left-3 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full gpu-accelerated"
+              style={{
+                transform: 'translateZ(0)',
+                backfaceVisibility: 'hidden'
+              }}
+            >
+              {product.badge}
+            </div>
+          )}
+
           {/* Discount Badge */}
           {discountPercentage > 0 && (
             <div 
-              className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full gpu-accelerated"
+              className={`absolute top-3 text-xs font-bold px-2 py-1 rounded-full gpu-accelerated ${
+                product.badge ? 'left-16 bg-red-500 text-white' : 'left-3 bg-red-500 text-white'
+              }`}
               style={{
                 transform: 'translateZ(0)',
                 backfaceVisibility: 'hidden'
@@ -169,12 +185,12 @@ const ProductCard = ({ product }) => {
                 <FaStar
                   key={i}
                   className={`text-sm ${
-                    i < 4 ? 'text-yellow-400 fill-current' : 'text-gray-300'
+                    i < (product.rating || 0) ? 'text-yellow-400 fill-current' : 'text-gray-300'
                   }`}
                 />
               ))}
             </div>
-            <span className="text-xs text-gray-500 ml-2">(4.2)</span>
+            <span className="text-xs text-gray-500 ml-2">({product.rating || 0})</span>
           </div>
 
           {/* Price Section */}

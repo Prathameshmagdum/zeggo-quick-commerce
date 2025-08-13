@@ -9,8 +9,15 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import Header from "./components/Header";
 import HomeScreen from "./pages/HomeScreen";
 import CartScreen from "./pages/CartScreen";
+import CheckoutScreen from "./pages/CheckoutScreen";
+import OrderConfirmationScreen from "./pages/OrderConfirmationScreen";
+import OrdersScreen from "./pages/OrdersScreen";
+import ShippingManagementScreen from "./pages/ShippingManagementScreen";
+import PaymentManagementScreen from "./pages/PaymentManagementScreen";
+import SupportManagementScreen from "./pages/SupportManagementScreen";
 import ProductListScreen from "./pages/ProductListScreen";
 import CategoryScreen from "./pages/CategoryScreen";
+import AdminDashboardScreen from "./pages/AdminDashboardScreen";
 import "./App.css";
 
 // Toast Provider Component
@@ -42,6 +49,14 @@ function App() {
                 <Routes>
                   <Route path="/" element={<HomeScreen />} />
                   <Route path="/cart" element={<CartScreen />} />
+                  <Route path="/checkout" element={<CheckoutScreen />} />
+                  <Route path="/order-confirmation/:orderId" element={<OrderConfirmationScreen />} />
+                  <Route path="/orders" element={<OrdersScreen />} />
+                  <Route path="/orders/:orderId" element={<OrderConfirmationScreen />} />
+                  <Route path="/shipping" element={<ShippingManagementScreen />} />
+                  <Route path="/payments" element={<PaymentManagementScreen />} />
+                  <Route path="/support" element={<SupportManagementScreen />} />
+                  <Route path="/admin" element={<AdminDashboardScreen />} />
                   <Route path="/products" element={<ProductListScreen />} />
                   <Route path="/category" element={<CategoryScreen />} />
                 </Routes>
